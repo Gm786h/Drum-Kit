@@ -1,43 +1,22 @@
-var drumSize=document.querySelectorAll(".drum").length;
-for(var i=0; i<drumSize; i++){
-document.querySelectorAll(".drum")[i].addEventListener("click",function(){
-    var buttonInner=this.innerHTML;
-    makeSound(buttonInner);
-});
+const sounds = {
+  w: "tom-1.mp3",
+  a: "tom-2.mp3",
+  s: "tom-3.mp3",
+  d: "tom-4.mp3",
+  j: "snare.mp3",
+  k: "crash.mp3",
+  l: "kick-bass.mp3",
+};
+
+function makeSound(key) {
+  const file = sounds[key];
+  if (file) {
+    new Audio(file).play();
+  }
 }
-document.addEventListener("keypress",function(event){
-    makeSound(event.key);
+
+document.querySelectorAll(".drum").forEach((button) => {
+  button.addEventListener("click", () => makeSound(button.innerHTML));
 });
-function makeSound(key){
-    switch (key){
-        case 'w':
-            var audio=new Audio("tom-1.mp3");
-            audio.play();
-        break;
-        case "a":
-            var audio=new Audio("tom-2.mp3");
-            audio.play();
-            break;
-            case "s":
-                var audio=new Audio("tom-3.mp3");
-                audio.play();
-                break;
-                case "d":
-                    var audio=new Audio("tom-4.mp3");
-                    audio.play();
-                  break;
-                  case "j":
-                    var audio=new Audio("snare.mp3");
-                    audio.play();
-                  break;
-                   case "k":
-                    var audio=new Audio("crash.mp3");
-                    audio.play();
-                   break;
-                  case "l":
-                    var audio=new Audio("sounds/kick-bass.mp3");
-                    audio.play();
-                    break;
-        default:console.log(buttonInner);
-    }
-}
+
+document.addEventListener("keypress", (event) => makeSound(event.key));
